@@ -25,9 +25,14 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.10"
+          python-version: "3.12.9"
 
-      - name: Install System Dependencies
+      - name: Verify Environment
+        run: |
+          python --version
+          which python
+
+      - name: Install Dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y \
@@ -40,36 +45,6 @@ jobs:
 
           python -m pip install --upgrade pip
           pip install buildozer cython==0.29.36
-
-      - name: Initialize Android SDK
-        run: |
-          buildozer android debug || true
-
-      - name: Install Android SDK Components
-        run: |
-          SDK="$HOME/.buildozer/android/platform/android-sdk"
-
-          echo "Android SDK: $SDK"
-
-          SDKMANAGER=$(find "$SDK" -type f -name sdkmanager | head -n 1)
-
-          if [ -z "$SDKMANAGER" ]; then
-            echo "ERROR: sdkmanager not found"
-            find "$SDK" -maxdepth 5 -type f | head -n 100
-            exit 1
-          fi
-
-          echo "Using sdkmanager: $SDKMANAGER"
-
-          yes | "$SDKMANAGER" --sdk_root="$SDK" --licenses || true
-
-          "$SDKMANAGER" --sdk_root="$SDK" \
-            "platform-tools" \
-            "platforms;android-33" \
-            "build-tools;34.0.0"
-
-          echo "Checking AIDL..."
-          find "$SDK/build-tools" -name aidl -type f
 
       - name: Build APK
         run: |
