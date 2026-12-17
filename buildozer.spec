@@ -17,7 +17,7 @@ android.build_tools_version = 34.0.0
 android.ndk = 25b
 android.skip_update = True
 
-p4a.branch = 2024.01.21
+p4a.branch = v2024.01.21
 
 [buildozer]
 log_level = 2
